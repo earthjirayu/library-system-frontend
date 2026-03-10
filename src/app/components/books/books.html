@@ -1,0 +1,106 @@
+<div class="row g-4">
+  
+  <div class="col-xl-4 col-lg-5">
+    <div class="app-card h-100">
+      <div class="app-card-header">
+        <h5 class="app-card-title">
+          <i class="bi bi-plus-circle-fill text-primary me-2"></i>เพิ่มข้อมูลหนังสือ
+        </h5>
+        <p class="app-card-subtitle">กรอกรายละเอียดเพื่อนำหนังสือเข้าสู่ระบบ</p>
+      </div>
+      
+      <div class="app-card-body">
+        <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+          
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="bookTitle" formControlName="title" placeholder="ชื่อหนังสือ">
+            <label for="bookTitle">ชื่อหนังสือ</label>
+            <div class="invalid-feedback d-block" *ngIf="bookForm.get('title')?.invalid && bookForm.get('title')?.touched">
+              * กรุณากรอกชื่อหนังสือ
+            </div>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="bookAuthor" formControlName="author" placeholder="ชื่อผู้แต่ง">
+            <label for="bookAuthor">ชื่อผู้แต่ง</label>
+            <div class="invalid-feedback d-block" *ngIf="bookForm.get('author')?.invalid && bookForm.get('author')?.touched">
+              * กรุณากรอกชื่อผู้แต่ง
+            </div>
+          </div>
+
+          <div class="form-floating mb-4">
+            <select class="form-select" id="bookCategory" formControlName="category">
+              <option value="" disabled selected>-- เลือกหมวดหมู่ --</option>
+              <option value="fiction">นิยาย / วรรณกรรม</option>
+              <option value="education">ตำราเรียน / การศึกษา</option>
+              <option value="technology">วิทยาศาสตร์ / เทคโนโลยี</option>
+              <option value="history">ประวัติศาสตร์</option>
+            </select>
+            <label for="bookCategory">หมวดหมู่</label>
+            <div class="invalid-feedback d-block" *ngIf="bookForm.get('category')?.invalid && bookForm.get('category')?.touched">
+              * กรุณาเลือกหมวดหมู่
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 btn-app" [disabled]="bookForm.invalid">
+            <i class="bi bi-save me-1"></i> บันทึกข้อมูล
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8 col-lg-7">
+    <div class="app-card h-100">
+      <div class="app-card-header d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="app-card-title">
+            <i class="bi bi-journal-text text-primary me-2"></i>รายการหนังสือ
+          </h5>
+          <p class="app-card-subtitle">หนังสือทั้งหมดในห้องสมุด ({{ bookList.length }} เล่ม)</p>
+        </div>
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input type="text" class="form-control form-control-sm" placeholder="ค้นหาหนังสือ...">
+        </div>
+      </div>
+      
+      <div class="app-card-body p-0">
+        <div class="table-responsive">
+          <table class="table app-table mb-0 align-middle">
+            <thead>
+              <tr>
+                <th scope="col" class="ps-4">รหัส</th>
+                <th scope="col">ชื่อหนังสือ</th>
+                <th scope="col">ผู้แต่ง</th>
+                <th scope="col">หมวดหมู่</th>
+                <th scope="col">สถานะ</th>
+                <th scope="col" class="text-end pe-4">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let book of bookList">
+                <td class="ps-4 text-muted fw-500">{{ book.id }}</td>
+                <td class="fw-bold text-slate-800">{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>
+                  <span class="badge bg-light text-secondary border">{{ getCategoryName(book.category) }}</span>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="{'bg-success-soft text-success': book.status === 'ว่าง', 'bg-danger-soft text-danger': book.status === 'ถูกยืม'}">
+                    {{ book.status }}
+                  </span>
+                </td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-icon text-primary me-1" title="แก้ไข"><i class="bi bi-pencil-square"></i></button>
+                  <button class="btn btn-sm btn-icon text-danger" title="ลบ"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

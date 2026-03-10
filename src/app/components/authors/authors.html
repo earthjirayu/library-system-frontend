@@ -1,0 +1,87 @@
+<div class="row g-4">
+  
+  <div class="col-xl-4 col-lg-5">
+    <div class="app-card h-100">
+      <div class="app-card-header">
+        <h5 class="app-card-title">
+          <i class="bi bi-person-plus-fill text-primary me-2"></i>เพิ่มข้อมูลผู้แต่ง
+        </h5>
+        <p class="app-card-subtitle">บันทึกประวัตินักเขียนเข้าสู่ระบบ</p>
+      </div>
+      
+      <div class="app-card-body">
+        <form [formGroup]="authorForm" (ngSubmit)="onSubmit()">
+          
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="authorName" formControlName="name" placeholder="ชื่อ-นามสกุล">
+            <label for="authorName">ชื่อ-นามสกุล ผู้แต่ง</label>
+            <div class="invalid-feedback d-block" *ngIf="authorForm.get('name')?.invalid && authorForm.get('name')?.touched">
+              * กรุณากรอกชื่อผู้แต่ง
+            </div>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="authorNation" formControlName="nationality" placeholder="สัญชาติ">
+            <label for="authorNation">สัญชาติ</label>
+            <div class="invalid-feedback d-block" *ngIf="authorForm.get('nationality')?.invalid && authorForm.get('nationality')?.touched">
+              * กรุณากรอกสัญชาติ
+            </div>
+          </div>
+
+          <div class="form-floating mb-4">
+            <textarea class="form-control" id="authorBio" formControlName="bio" placeholder="ประวัติย่อ" style="height: 100px"></textarea>
+            <label for="authorBio">ประวัติย่อ / ความเชี่ยวชาญ (ไม่บังคับ)</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 btn-app" [disabled]="authorForm.invalid">
+            <i class="bi bi-save me-1"></i> บันทึกข้อมูล
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8 col-lg-7">
+    <div class="app-card h-100">
+      <div class="app-card-header d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="app-card-title">
+            <i class="bi bi-people-fill text-primary me-2"></i>รายชื่อผู้แต่งทั้งหมด
+          </h5>
+          <p class="app-card-subtitle">ข้อมูลนักเขียนในระบบ ({{ authorList.length }} คน)</p>
+        </div>
+      </div>
+      
+      <div class="app-card-body p-0">
+        <div class="table-responsive">
+          <table class="table app-table mb-0 align-middle">
+            <thead>
+              <tr>
+                <th scope="col" class="ps-4">รหัส</th>
+                <th scope="col">ชื่อ-นามสกุล</th>
+                <th scope="col">สัญชาติ</th>
+                <th scope="col">ผลงาน (เล่ม)</th>
+                <th scope="col" class="text-end pe-4">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let author of authorList">
+                <td class="ps-4 text-muted fw-500">{{ author.id }}</td>
+                <td class="fw-bold text-slate-800">{{ author.name }}</td>
+                <td>{{ author.nationality }}</td>
+                <td>
+                  <span class="badge bg-primary rounded-pill">{{ author.bookCount }}</span>
+                </td>
+                <td class="text-end pe-4">
+                  <button class="btn btn-sm btn-icon text-primary me-1" title="แก้ไข"><i class="bi bi-pencil-square"></i></button>
+                  <button class="btn btn-sm btn-icon text-danger" title="ลบ"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
